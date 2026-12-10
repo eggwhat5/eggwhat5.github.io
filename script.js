@@ -175,8 +175,8 @@ if (radioAudio) {
   selectRadioTrack(0);
 }
 
-// Keep the local game sample and portfolio radio from talking over each other.
-const localAudioPlayers = document.querySelectorAll('audio');
+// Only one local player with sound should play at a time.
+const localAudioPlayers = document.querySelectorAll('audio, .project-video');
 localAudioPlayers.forEach((player) => {
   player.addEventListener('play', () => {
     localAudioPlayers.forEach((other) => {
